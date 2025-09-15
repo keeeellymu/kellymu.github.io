@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁炜琳的个人简历</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a89cc;
+            --secondary-color: #f1f2f6;
+            --accent-color: #4a69bd;
+            --text-color: #333;
+            --light-text-color: #666;
+            --bg-color: #f5f5f5;
+            --project-bg: #e8f0fe;
+            --award-bg: #e1f5fe;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: #fff;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .profile-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            margin: 20px;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin: 20px;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--light-text-color);
+            animation: slideInFromLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .contact-info li:nth-child(1) { animation-delay: 0.1s; }
+        .contact-info li:nth-child(2) { animation-delay: 0.2s; }
+        .contact-info li:nth-child(3) { animation-delay: 0.3s; }
+
+        .contact-info li i {
+            margin-right: 12px;
+            color: var(--accent-color);
+            font-size: 1.2em;
+        }
+
+        .section {
+            padding: 50px 0;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+        
+        #projects, #awards {
+            background-color: var(--project-bg);
+        }
+        
+        #awards {
+            background-color: var(--award-bg);
+        }
+        
+        .section h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--accent-color);
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            border-radius: 2px;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .subsection {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subsection:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .subsection h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .subsection p {
+            margin-bottom: 8px;
+            color: var(--light-text-color);
+        }
+        
+        .subsection ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+        .subsection ul li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .subsection ul li::before {
+            content: "✓";
+            color: var(--accent-color);
+            position: absolute;
+            left: -20px;
+        }
+        
+        .subsection .project-image, .subsection .award-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .subsection:hover .project-image, .subsection:hover .award-image {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            color: var(--light-text-color);
+            border-top: 1px solid var(--secondary-color);
+            margin-top: 20px;
+        }
+
+        /* 动画效果 */
+        @keyframes slideInFromLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>梁炜琳的个人简历</h1>
+        <p>求职意向: 项目经理 | 意向城市: 广州</p>
+    </div>
+
+    <div class="profile-info">
+        <img src="https://i.ibb.co/FLqc5sdW/image.jpg" alt="梁炜琳的个人照片" class="profile-photo">
+        <ul class="contact-info">
+            <li><i class="fas fa-user"></i> 性别: 女 | 年龄: 21</li>
+            <li><i class="fas fa-phone"></i> 电话: 13710666439</li>
+            <li><i class="fas fa-envelope"></i> 邮箱: 2935325439@qq.com</li>
+        </ul>
+    </div>
+
+    <div class="section" id="education">
+        <h2>教育经历</h2>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>广东药科大学 | 计算机科学与技术 | 本科</h3>
+                <p><strong>时间:</strong> 2023.09 - 2027.06</p>
+                <ul>
+                    <li>绩点专业排名前15%</li>
+                    <li>CET-6 合格证书</li>
+                </ul>
+            </div>
+        </div>
+   <div class="section" id="self-evaluation">
+    <h2>自我评价</h2>
+    <div class="self-evaluation-cards">
+        <div class="evaluation-card">
+            <div class="icon"><i class="fas fa-handshake"></i></div>
+            <h3>项目与协作能力</h3>
+            <p>具备项目管理与团队协作能力，在校期间培养了出色的沟通和组织能力，展现出较强的应变能力和创新思维。</p>
+        </div>
+        <div class="evaluation-card">
+            <div class="icon"><i class="fas fa-seedling"></i></div>
+            <h3>积极心态与成长</h3>
+            <p>性格积极向上，乐于接受挑战，能快速适应新环境，愿意与团队共同成长。</p>
+        </div>
+        <div class="evaluation-card">
+            <div class="icon"><i class="fas fa-laptop-code"></i></div>
+            <h3>技术与工具掌握</h3>
+            <p>可熟练使用Office三件套，且掌握电脑剪辑软件。</p>
+        </div>
+    </div>
+</div>
+
+<style>
+/* 新增的 CSS 样式 */
+.self-evaluation-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 0 20px;
+}
+
+.evaluation-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.evaluation-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.evaluation-card .icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    transition: color 0.4s ease;
+}
+
+.evaluation-card:hover .icon {
+    color: var(--accent-color);
+}
+
+.evaluation-card h3 {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    margin-top: 0;
+}
+
+.evaluation-card p {
+    color: var(--light-text-color);
+    font-size: 1rem;
+    margin: 0;
+}
+</style>
+
+    <div class="section" id="projects">
+        <h2>项目经历</h2>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>创新创业项目 - 牛转乾坤</h3>
+                <p><strong>担任角色:</strong> 项目经理</p>
+                <p><strong>时间:</strong> 2024.04 - 2024.12</p>
+                <ul>
+                    <li>负责项目策划、进度及质量把控，并与校外企业对接原料和技术资源.</li>
+                    <li>参与与云浮龙头企业的沟通洽谈，跟进茶饮配比调整和牛大力种植的技术研发进度，并核对技术授权.</li>
+                    <li>项目斩获中国国际大学生创新创业比赛银奖.</li>
+                </ul>
+                <img src="https://i.ibb.co/pv9RgPYJ/899b11e34ac3b225449d0dcec8924e7e.jpg" alt="牛转乾坤项目图片" class="project-image">
+            </div>
+            <div class="subsection">
+                <h3>创新创业项目 - 南桂司晨</h3>
+                <p><strong>担任角色:</strong> 项目经理</p>
+                <p><strong>时间:</strong> 2023.11 - 2024.12</p>
+                <ul>
+                    <li>负责制定项目计划，监控进度与质量，并制定技术创新方案.</li>
+                    <li>将学校授权的肉桂渣再利用专利技术与项目结合，并与研究生团队沟通方案可行性.</li>
+                    <li>项目获得大创省级立项及多项奖项，试运营阶段实现45万元增收.</li>
+                </ul>
+                <img src="https://i.ibb.co/G44sw1qN/4d45007e27d0430ef9c365f9206bb32a.jpg" alt="南桂司晨项目图片" class="project-image">
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="experience">
+        <h2>在校经历</h2>
+        <div class="section-content">
+            <div class="subsection">
+                <h3>青年创新创业团队</h3>
+                <p><strong>担任角色:</strong> 项目副队</p>
+                <p><strong>时间:</strong> 2024.11 - 2025.11</p>
+                <ul>
+                    <li>协调团队成员，推动项目进展，并与校外资源对接.</li>
+                    <li>主导两个项目的市场调研和策划，成功运营，提升了团队管理和沟通能力.</li>
+                    <li>任职期间，团队在各项创新创业大赛中取得优异成绩，获奖率约70%.</li>
+                </ul>
+            </div>
+            <div class="subsection">
+                <h3>计算机协会</h3>
+                <p><strong>担任角色:</strong> 协会成员</p>
+                <p><strong>时间:</strong> 2023.09 - 2024.10</p>
+                <ul>
+                    <li>积极参与协会活动，提升编程技术水平和团队协作能力.</li>
+                    <li>参与技术分享会，与资深学者互动交流，获取宝贵知识与经验.</li>
+                    <li>在两场编程比赛中获得优异成绩，锻炼了在压力下快速解决问题的能力.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+ <div class="section" id="awards">
+    <h2>荣誉证书</h2>
+    <div class="award-cards">
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-trophy"></i></div>
+            <h3>“创客中国”生物医药中小企业创新创业大赛</h3>
+            <p>第九届“创客中国”生物医药中小企业创新创业大赛“创客组”50强</p>
+        </div>
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-certificate"></i></div>
+            <h3>全国大学生创新创业计划</h3>
+            <p>2025全国大学生创新创业计划省级、校级立项</p>
+        </div>
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-medal"></i></div>
+            <h3>蓝桥杯大赛</h3>
+            <p>第十六届蓝桥杯全国软件和信息技术专业人才大赛省级三等奖</p>
+        </div>
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-award"></i></div>
+            <h3>粤港澳大湾区大学生创新创业大赛</h3>
+            <p>第九届粤港澳大湾区大学生创新创业大赛优胜奖</p>
+        </div>
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-ribbon"></i></div>
+            <h3>挑战杯</h3>
+            <p>第十四届挑战杯大学生创业大赛校级银奖</p>
+        </div>
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-star"></i></div>
+            <h3>中国国际大学生创新大赛</h3>
+            <p>中国国际大学生创新大赛(2024)校级银奖与铜奖</p>
+        </div>
+        <div class="award-card">
+            <div class="icon"><i class="fas fa-calculator"></i></div>
+            <h3>数学建模竞赛</h3>
+            <p>2025年广东药科大学“省职防院杯”大学生数学建模竞赛二等奖</p>
+        </div>
+    </div>
+</div>
+
+<style>
+/* 新增的 CSS 样式 */
+.award-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 0 20px;
+}
+
+.award-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.award-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.award-card .icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    transition: color 0.4s ease;
+}
+
+.award-card:hover .icon {
+    color: var(--accent-color);
+}
+
+.award-card h3 {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    margin-top: 0;
+}
+
+.award-card p {
+    color: var(--light-text-color);
+    font-size: 1rem;
+    margin: 0;
+}
+</style>
+    
+
+
+    <div class="footer">
+        <p>kelly设计，版权所有 &copy; 2025</p>
+    </div>
+
+</div>
+
+</body>
+</html>
